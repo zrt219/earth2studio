@@ -211,16 +211,6 @@ sprite url -s barometric-uncle
 
 ---
 
-## 60-Second Video Demo Script for `@flydotio`
-
-- **0:00 – 0:08 (Hook & Zero-Secret Proof)**: Open the **Barometric Bunker** dark-mode dashboard on `:8080` connected via SSE (`/api/stream`). Point to the green **Zero-Secret Env Proof** badge — `os.environ` contains **0** API keys (`OPENROUTER_API_KEY`, `OLLAMA_API_KEY`, `GITHUB_TOKEN` are all absent).
-- **0:08 – 0:20 (Earth2Studio Scan + Live Packet Inspector)**: Click **"Run Atmospheric Scan"**. Show **NVIDIA Earth2Studio** pulling GFS surface temperature, 10m winds, MSL pressure, and precipitation on CPU to compute the **Turkey Brine Index** and **Bomb Cyclone Watch**. Highlight the **Live Zero-Secret Packet Inspector** showing the outbound `https://api.sprites.dev/v1/gateway/...` call with **`AUTH HEADER: NONE`**.
-- **0:20 – 0:36 (6-Tool Bunker Radio Router)**: In **Bunker Radio**, ask: *"Compare Chicago and Boston weather, check Chinook gusts in Denver, and file an advisory if it's severe."* Show the `tools_used` badges (`compare_locations`, `synoptic_analysis`, `file_github_advisory`) firing live with zero tokens in the microVM.
-- **0:36 – 0:48 (Shareable Dark-Mode SVG Telemetry Card)**: Scroll to the embedded **SVG Telemetry Card** (`/api/card/latest.svg`), click **Download SVG Card**, and click **Copy `@flydotio` Post** to show instant social-ready output.
-- **0:48 – 1:00 (Sprite-Native Bunker Timeline)**: Click **"Snapshot Bunker Checkpoint"** (`POST /api/checkpoint`) to show the new entry & diff in `/api/timeline`, then flash `sprite checkpoint create -s barometric-uncle` in the terminal to freeze the entire Sprite microVM in one command.
-
----
-
 ## Build Metrics, Engineering Effort & Verification Summary
 
 ### 1. Timeline & Sprite Iterations
