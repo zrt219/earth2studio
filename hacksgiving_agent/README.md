@@ -1,12 +1,36 @@
-# Barometric Uncle — Earth2Studio Atmospheric Risk Agent for Fly.io Sprites
+# Earth2Sprite (Barometric Uncle) — Autonomous Planetary Weather Co-Pilot
 
-**Hacksgiving 2026 Submission** (`@flydotio` / Fly.io Sprites)
+**Hacksgiving Submission** (`@flydotio` / Fly.io Sprites × NVIDIA Earth2Studio)
 
-> *"The barometric pressure just dropped 6.4 hPa in six hours. Do not trust the cranberry sauce, and definitely do not take I-95."* — **Barometric Uncle**
+**Live Public Sprite Deployment**: [`https://earth2sprite-b5436.sprites.app`](https://earth2sprite-b5436.sprites.app) (Running on Fly.io Sprites in `zhane-daye` · Checkpoint `v82`)
 
-**Live Public Sprite Deployment**: [`https://barometric-uncle-b5436.sprites.app`](https://barometric-uncle-b5436.sprites.app) (Running on Fly.io Sprites in `zhane-daye`)
+![Earth2Sprite — 3D Globe & Docked AI Weather Co-Pilot](demo_media/hero_02_fullscreen_sidechat.png)
 
-Barometric Uncle is a stateful, zero-secret AI weather & holiday survival agent running inside a **Fly.io Sprite** microVM. It pulls real-time 24-hour NWP atmospheric forecasts using **NVIDIA Earth2Studio** (`GFS_FX` / `GFS` on CPU, no GPU required), computes wind chill, 6-hour/24-hour barometric pressure trajectories, **Bomb Cyclone Watch**, **Deep-Fryer Wind Hazard**, and a custom **Turkey Brine Index**, synthesizes an eccentric "Weird Uncle" bunker briefing via **Fly.io Sprites Connectors** (OpenRouter or Ollama Cloud), routes live **Bunker Radio** questions through a **6-Tool Agentic Router**, slices 11x11 **Synoptic Tensor Radar Grids** (front-range lee cyclogenesis, isobar marching squares, thermal advection, wind divergence, and high-altitude cavitation boilover indexes), snapshots state with a **Sprite-Native Bunker Timeline**, renders **Shareable Dark-Mode SVG Telemetry Cards**, provides an **Interactive Cyber-Bunker Terminal CLI** (`barometric-cli`), streams live updates over **SSE**, and proves zero-secret operation in real time with a **Live Zero-Secret Packet Inspector** — **with zero API keys stored in the Sprite environment**.
+> *"The barometric pressure just dropped 6.4 hPa in six hours. Do not trust the cranberry sauce, and definitely do not take I-95."* — **Earth2Sprite / Barometric Uncle**
+
+Earth2Sprite is a stateful, zero-secret AI weather & planetary physics co-pilot running inside a **Fly.io Sprite** microVM (`~12ms` warm responses). It pairs an interactive **3D WebGL Globe** and **Natural / Scientific AI Chat** with real-time **NVIDIA Earth2Studio** atmospheric diagnostics, **11×11 Synoptic Radar SVGs**, **Thermodynamic Soundings (0–12 km)**, one-click **2-Page PDF Research Dossiers**, and a **Live Zero-Secret Packet Inspector** — **with zero API keys stored in the Sprite environment**.
+
+---
+
+## Live Demo GIFs & Visual Showcase
+
+### 1. Interactive 3D Globe + Fullscreen Docked AI Chat (`Natural` & `Scientific`)
+![3D Globe and Docked AI Chat Demo](demo_media/demo_01_3d_globe_and_ai_chat.gif)
+
+### 2. Synoptic Radar, Thermodynamic Sounding & 2-Page PDF Dossier
+![Synoptic Radar and PDF Dossier Demo](demo_media/demo_02_synoptic_and_pdf_dossier.gif)
+
+### 3. Architecture, Guided Tour & Zero-Secrets Gateway Proof
+![Architecture, Guided Tour and Privacy Log Demo](demo_media/demo_03_architecture_tour_and_privacy.gif)
+
+<details>
+<summary>📸 View Full-Resolution Hero Screenshots (1440×900)</summary>
+
+| Hero Overview & 3D Globe | Synoptic Radar & Telemetry Gauges | 2-Page PDF Research Dossier |
+| :---: | :---: | :---: |
+| ![Globe Overview](demo_media/hero_01_globe_overview.png) | ![Synoptic Radar](demo_media/hero_03_synoptic_radar.png) | ![PDF Dossier Modal](demo_media/hero_04_pdf_dossier_modal.png) |
+
+</details>
 
 ---
 
