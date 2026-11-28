@@ -133,4 +133,14 @@ PROJECT.md
 TEST_INFRA.md
 TEST_READY.md
 
+# Hacksgiving Barometric Uncle state
+.barometric_state/
+.bunker_state/
+bunker_state/
+package.tar.gz
+*.tar.gz
+.sprite
+.sprite/
+
+
 

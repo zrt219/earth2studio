@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "barometric-uncle"
+version = "0.1.0"
+description = "Barometric Uncle: Earth2Studio CPU atmospheric risk agent with zero-secret Fly.io Sprites Connectors"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "Hacksgiving 2026 Team" },
+]
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "httpx>=0.27.0",
+    "loguru>=0.7.0",
+    "numpy>=1.26.0",
+    "xarray>=2024.1.0",
+    "earth2studio>=0.10.0",
+    "reportlab>=4.0.0",
+    "matplotlib>=3.8.0",
+    "pypdf>=4.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+barometric-uncle = "hacksgiving_agent.server:main"
+barometric-cli = "hacksgiving_agent.cli:main"
+
+[tool.setuptools]
+package-dir = { "hacksgiving_agent" = "." }
+packages = ["hacksgiving_agent"]

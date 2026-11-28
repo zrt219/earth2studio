@@ -526,6 +526,8 @@ ignore = ["E501", "S311"]
 # Ignore `S101` (assertions) in all `test` files.
 "test/*.py" = ["S101"]
 "test/**/*.py" = ["S101"]
+"hacksgiving_agent/tests/*" = ["S101", "S314"]
+"hacksgiving_agent/tests/**/*.py" = ["S101", "S314"]
 "skills/**/*.py" = ["F401", "E731", "I001", "S101"]
 "serve/server/test/*.py" = ["S101"]
 "recipes/**/test/*.py" = ["S101"]
