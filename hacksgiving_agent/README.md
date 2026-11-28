@@ -34,7 +34,7 @@ Earth2Sprite is a stateful, zero-secret AI weather & planetary physics co-pilot 
 
 ---
 
-## 900,000IQ Hacksgiving Features
+## Key Hacksgiving Features
 
 ### 1. Sprite-Native Bunker Timeline (`sprite checkpoint create` + `/api/timeline` + `/api/checkpoint`)
 - **Automated & On-Demand MicroVM Snapshots**: Whenever an atmospheric scan triggers `checkpoint_recommended` (e.g., severe pressure drop or elevated risk), Barometric Uncle automatically creates a bunker checkpoint. Operators can also trigger manual snapshots from the dashboard or via `POST /api/checkpoint` (`{"reason": "..."}`).
