@@ -221,34 +221,6 @@ sprite url -s barometric-uncle
 
 ---
 
-## Ready-to-Post Social Copy (`@flydotio` / Hacksgiving 2026)
-
-### X / Twitter & Bluesky (Short)
-> Built **Barometric Uncle** for #Hacksgiving on `@flydotio` Sprites!
->
-> A stateful, zero-secret weather survival agent powered by NVIDIA Earth2Studio (CPU GFS) inside a Sprite microVM:
-> - Live Packet Inspector proving `AUTH HEADER: NONE` via Sprites Connectors
-> - 6-Tool Bunker Radio Router (scan, compare, synoptic radar, GitHub advisories, checkpoints)
-> - Sprite-Native Bunker Timeline (`sprite checkpoint create` + `/api/timeline`)
-> - Shareable dark-mode SVG Telemetry Cards (`/api/card/latest.svg`)
->
-> Zero API keys in `os.environ`. Full Thanksgiving chaos.
-
-### LinkedIn / Dev Post (Longer)
-> For **Hacksgiving 2026**, I built **Barometric Uncle** — a stateful, zero-secret AI atmospheric risk agent running on **Fly.io Sprites** and powered by **NVIDIA Earth2Studio** on CPU.
->
-> Instead of stuffing `OPENROUTER_API_KEY` or `GITHUB_TOKEN` into environment variables, every outbound LLM and GitHub call routes through the **Fly.io Sprites Connector Gateway** (`api.sprites.dev/v1/gateway/...`) with **`AUTH HEADER: NONE`**, verified live in the dashboard's **Zero-Secret Packet Inspector** and streamed over SSE (`/api/stream`).
->
-> Highlights:
-> - **Earth2Studio CPU Engine**: Computes 6h pressure drops, wind chill, Bomb Cyclone Watch, and a custom Turkey Brine Index from GFS forecasts.
-> - **6-Tool Bunker Radio Router**: Dispatches `scan_location`, `compare_locations`, `check_github_activity`, `file_github_advisory`, `create_bunker_checkpoint`, and `synoptic_analysis` on demand.
-> - **Sprite-Native Bunker Timeline**: Pairs `/api/timeline` and `/api/checkpoint` with `sprite checkpoint create` to snapshot agent state and JSONL history in seconds.
-> - **Shareable SVG Telemetry Cards**: Instant dark-mode briefings at `/api/card/latest.svg` ready to share.
->
-> Check out the demo and repo! `@flydotio` #Hacksgiving #Earth2Studio #FlyIO #AIAgents
-
----
-
 ## Build Metrics, Engineering Effort & Verification Summary
 
 ### 1. Timeline & Sprite Iterations
