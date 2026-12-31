@@ -1126,16 +1126,34 @@
         <div class="latvia-metric"><span>Baseline MAE</span><strong id="latvia-mae"></strong></div>
         <div class="latvia-metric"><span>Baseline RMSE</span><strong id="latvia-rmse"></strong></div>
       </div>
-      <svg id="latvia-chart" role="img" viewBox="0 0 320 135"></svg>
+      <div class="latvia-chart-wrap">
+        <svg id="latvia-chart" role="img" viewBox="0 0 320 135"></svg>
+        <div id="latvia-chart-tooltip" class="latvia-chart-tooltip" role="status" aria-live="polite" hidden></div>
+      </div>
       <div class="latvia-chart-legend"><b>━━ Actual gauge level</b><b>┄┄ Retrospective persistence</b></div>
       <p class="latvia-note">Frozen constant: <span id="latvia-baseline"></span>. First 24 observations initialize the comparator; next 24 score it. Clock is unzoned as supplied. Different gauge datums are not comparable; no hazard thresholds inferred.</p>
       <details><summary>Inspect all 48 values for this station</summary><div class="latvia-table-wrap"><table><thead><tr><th>Source timestamp</th><th>cm</th><th>Role</th></tr></thead><tbody id="latvia-rows"></tbody></table></div></details>
-      <div class="latvia-actions"><a href="/latvia/normalized.csv" download>Download 96 rows (CSV)</a><a href="/latvia/README.txt" target="_blank" rel="noopener noreferrer">Source provenance</a></div>
+      <div class="latvia-actions"><a href="/latvia/normalized.csv" download>Download 96 rows (CSV)</a><button id="latvia-download-bundle" type="button" class="latvia-link-btn">Download evidence bundle (JSON)</button><a href="/latvia/README.txt" target="_blank" rel="noopener noreferrer">Source provenance</a></div>
     </div>
     <p class="latvia-note"><a href="https://data.gov.lv/dati/dataset/hidrometeorologiskie-noverojumi" target="_blank" rel="noopener noreferrer">LVĢMC · Latvian Open Data Portal (CC0-1.0)</a>. Snapshot retrieved 30 Dec 2026; not independently calibrated or event-matched.</p>
     <h3>Documented historical events</h3>
-    <p class="latvia-note">Separate from the December 2026 observations. These are official event and mapping records; no past flood model or responder-receipt reconstruction is implied.</p>
+    <p class="latvia-note">Separate from the December 2026 observations. Globe rings mark approximate reference AOIs only — not derived flood extents.</p>
     <div id="latvia-events"></div>
+    <h3>LIAA preliminary assessment</h3>
+    <details id="latvia-liaa" class="latvia-event" open>
+      <summary>5-area readiness summary &amp; disclosures</summary>
+      <ul class="latvia-liaa-list">
+        <li><strong>Prototype:</strong> Earth-2 X-Band SAR &amp; InSAR Mission Twin with live 3D WebGL globe and isolated Latvia evidence review.</li>
+        <li><strong>Advantages:</strong> Transparent physics-plus-observations workflow, SHA-256 provenance checks, and strict separation of simulated vs. real records.</li>
+        <li><strong>Tests &amp; roadmap:</strong> Automated E2E and Latvia evidence unit tests passing; next milestone expands multi-parameter LVĢMC and historical archive integration.</li>
+        <li><strong>Research interest:</strong> Genuine exploratory interest in Latvian hydrology &amp; EO innovation — no partnerships or customers claimed.</li>
+        <li><strong>3-year plan &amp; funding:</strong> Proposed Latvian business activities documented in the assessment; <em>funding and commercial validation are not yet secured</em>.</li>
+      </ul>
+      <div class="latvia-actions">
+        <a href="https://drive.google.com/file/d/1diC0jFinRIo7XLOC7UTehmGdsyoYPH45/view" target="_blank" rel="noopener noreferrer">Final 13-page PDF</a>
+        <a href="https://eo-obscura-demo.origindatum.space/" target="_blank" rel="noopener noreferrer">Public demo</a>
+      </div>
+    </details>
   </aside>
 
   <!-- Glassmorphic HUD Panel -->

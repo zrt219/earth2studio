@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import * as THREE from 'three';
-import { loadLatviaSnapshot, persistenceMetrics, LATVIA_EVENTS } from './latviaData.js';
+import { loadLatviaSnapshot, persistenceMetrics, LATVIA_EVENTS, SNAPSHOT_FILES } from './latviaData.js';
 import './latviaEvidence.css';
 const CENTER = [56.5571,25.8105];
 let state = null;
@@ -34,6 +34,32 @@ function drawChart(station, metrics){
   add('text',{x:40,y:124,fill:'#b8c6d8','font-size':10},'29 Dec');
   add('text',{x:x(24),y:124,fill:'#b8c6d8','font-size':10},'30 Dec');
   add('text',{x:5,y:11,fill:'#b8c6d8','font-size':10},'cm');
+  const hoverLine=add('line',{x1:x(0),x2:x(0),y1:16,y2:108,stroke:'#e4bd6a','stroke-width':1,'stroke-dasharray':'2 2',visibility:'hidden'});
+  const hoverDot=add('circle',{cx:x(0),cy:y(station.rows[0].value),r:3.5,fill:'#e4bd6a',stroke:'#070b18','stroke-width':1,visibility:'hidden'});
+  const tooltip=byId('latvia-chart-tooltip');
+  const onMove=ev=>{
+    const rect=svg.getBoundingClientRect();
+    if(!rect.width)return;
+    const svgX=((ev.clientX-rect.left)/rect.width)*320;
+    const idx=Math.max(0,Math.min(47,Math.round((svgX-40)*47/271)));
+    const row=station.rows[idx];
+    const cx=x(idx), cy=y(row.value);
+    hoverLine.setAttribute('x1',cx);hoverLine.setAttribute('x2',cx);hoverLine.setAttribute('visibility','visible');
+    hoverDot.setAttribute('cx',cx);hoverDot.setAttribute('cy',cy);hoverDot.setAttribute('visibility','visible');
+    if(tooltip){
+      const role=idx<24?'Init':'Eval';
+      const err=idx>=24?` · err ${(metrics.initial-row.value).toFixed(0)} cm`:'';
+      tooltip.textContent=`${row.timestamp.replace('T',' ')} · ${row.value} cm (${role}${err})`;
+      tooltip.hidden=false;
+    }
+  };
+  const onLeave=()=>{
+    hoverLine.setAttribute('visibility','hidden');
+    hoverDot.setAttribute('visibility','hidden');
+    if(tooltip)tooltip.hidden=true;
+  };
+  svg.onpointermove=onMove;
+  svg.onpointerleave=onLeave;
   svg.setAttribute('aria-label',station.name+' 48 hourly water-level observations in cm and 24-hour persistence comparison');
 }
 function setStation(station, fly=true){
@@ -74,11 +100,61 @@ function renderEvents(){
     const source=node('a','Official Copernicus record');source.href=event.source;source.target='_blank';source.rel='noopener noreferrer';
     const focus=node('button','Focus region');focus.type='button';
     focus.setAttribute('aria-label','Focus '+event.title);
-    focus.addEventListener('click',()=>{state.setSpinState(false);state.flyToLatLon(...event.center,6.8);});
+    focus.addEventListener('click',()=>{
+      state.setSpinState(false);
+      state.flyToLatLon(...event.center,6.8);
+      highlightEvent(event.id);
+    });
     const actions=node('div',null,'latvia-actions');actions.append(source,focus);
     card.append(actions,node('p',event.attribution,'latvia-note'));
     container.append(card);
   }
+}
+function highlightEvent(eventId){
+  if(!state?.eventRings)return;
+  for(const ring of state.eventRings){
+    const active=ring.userData.eventId===eventId;
+    ring.material.color.setHex(active?0xe4bd6a:0x55d6dd);
+    ring.material.opacity=active?0.95:0.45;
+    ring.scale.setScalar(active?1.25:1.0);
+  }
+}
+function addEventMarkers(){
+  if(!state?.group)return;
+  state.eventRings=[];
+  for(const ev of LATVIA_EVENTS){
+    const pos=state.latLonToVector3(ev.center[0],ev.center[1],5.035);
+    const ringGeo=new THREE.RingGeometry(0.032,0.044,32);
+    const ringMat=new THREE.MeshBasicMaterial({color:0x55d6dd,side:THREE.DoubleSide,transparent:true,opacity:0.45});
+    const ring=new THREE.Mesh(ringGeo,ringMat);
+    ring.position.copy(pos);
+    ring.lookAt(pos.clone().multiplyScalar(2));
+    ring.userData.eventId=ev.id;
+    ring.name=`Reference AOI (not derived flood extent): ${ev.id}`;
+    state.group.add(ring);
+    state.eventRings.push(ring);
+  }
+  highlightEvent('EMSR644');
+}
+function downloadEvidenceBundle(){
+  if(!state?.stations)return;
+  const payload={
+    generated_at:new Date().toISOString(),
+    qualification:'Research demonstrator only. Observed LVĢMC snapshot (CC0-1.0) and Copernicus EMS reference records. Not an operational warning or flood extent.',
+    sha256_manifest:SNAPSHOT_FILES,
+    stations:state.stations.map(s=>({
+      id:s.id,name:s.name,lat:s.lat,lon:s.lon,
+      metrics:persistenceMetrics(s.rows),
+      observations:s.rows.map(({timestamp,value})=>({timestamp,value}))
+    })),
+    historical_events:LATVIA_EVENTS
+  };
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='latvia-evidence-bundle.json';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 function addMarkers(stations){
   const group=new THREE.Group();group.name='Latvia public gauge station locations';group.visible=state.visible;
@@ -89,6 +165,7 @@ function addMarkers(stations){
     mesh.userData.stationId=s.id;
     group.add(mesh);state.markers.push(mesh);
   }
+  addEventMarkers();
 }
 async function load(){
   if(state.loading||state.stations)return;
@@ -138,6 +215,7 @@ export function initLatviaEvidence(callbacks){
   byId('latvia-close').addEventListener('click',()=>{closeLatviaEvidence();byId('btn-toolbar-latvia').focus();});
   byId('latvia-station').addEventListener('change',e=>setStation(state.stations?.find(s=>s.id===e.target.value)));
   byId('latvia-focus-station').addEventListener('click',()=>setStation(state.selected));
+  byId('latvia-download-bundle')?.addEventListener('click',downloadEvidenceBundle);
   byId('latvia-retry').addEventListener('click',()=>{byId('latvia-retry').hidden=true;load();});
   panel.addEventListener('wheel',e=>e.stopPropagation(),{passive:true});
   panel.addEventListener('keydown',e=>{

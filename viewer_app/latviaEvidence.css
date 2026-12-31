@@ -17,7 +17,14 @@
 #latvia-evidence .latvia-metric{background:#101e31;border:1px solid #314055;padding:8px 6px;border-radius:6px}
 #latvia-evidence .latvia-metric span{font-size:.64rem;color:#aebdd0;display:block}
 #latvia-evidence .latvia-metric strong{font-size:.86rem;color:#f5f9ff;display:block;margin-top:3px}
-#latvia-evidence svg{display:block;width:100%;height:auto;border:1px solid #314055;border-radius:6px;background:#101e31}
+#latvia-evidence .latvia-chart-wrap{position:relative}
+#latvia-evidence .latvia-chart-tooltip{position:absolute;top:8px;left:8px;right:8px;padding:5px 8px;font-size:.66rem;line-height:1.3;color:#f5f9ff;background:rgba(7,11,24,.94);border:1px solid #55d6dd;border-radius:5px;pointer-events:none}
+#latvia-evidence .latvia-link-btn{background:none;border:none;padding:0;color:#8ce1e9;text-decoration:underline;font-size:.75rem;cursor:pointer;font-family:inherit}
+#latvia-evidence .latvia-link-btn:hover{color:#c9f6fa}
+#latvia-evidence .latvia-liaa-list{list-style:none;margin:7px 0;padding:0}
+#latvia-evidence .latvia-liaa-list li{font-size:.7rem;line-height:1.38;color:#dce6f5;margin:0 0 6px;padding-left:9px;border-left:2px solid #55d6dd}
+#latvia-evidence .latvia-liaa-list strong{color:#e4bd6a}
+#latvia-evidence svg{display:block;width:100%;height:auto;border:1px solid #314055;border-radius:6px;background:#101e31;cursor:crosshair}
 #latvia-evidence .latvia-chart-legend{font-size:.68rem;display:flex;gap:12px;flex-wrap:wrap;color:#cbd5e1;margin:6px 0}
 #latvia-evidence .latvia-chart-legend b:first-child{color:#55d6dd}
 #latvia-evidence .latvia-chart-legend b:last-child{color:#e4bd6a}
